@@ -1,0 +1,1791 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+
+    --primaryColor: #4f46e5;
+    --secondaryColor: #6366f1;
+    --successColor: #10b981;
+    --dangerColor: #ef4444;
+    --warningColor: #f59e0b;
+
+    --backgroundColor: #f4f7fb;
+    --cardColor: #ffffff;
+    --borderColor: #e5e7eb;
+
+    --headingColor: #111827;
+    --textColor: #6b7280;
+
+    --sidebarColor: #1f2937;
+    --sidebarHover: #374151;
+
+    --shadowSmall: 0 8px 18px rgba(0,0,0,.06);
+    --shadowLarge: 0 18px 40px rgba(0,0,0,.12);
+
+    --borderRadius: 18px;
+
+    --transitionSpeed: .3s ease;
+}
+
+body {
+
+    font-family: "Poppins", sans-serif;
+
+    background: var(--backgroundColor);
+
+    color: var(--headingColor);
+
+    overflow-x: hidden;
+
+}
+
+button,
+input,
+select {
+
+    font-family: inherit;
+
+}
+
+button {
+
+    cursor: pointer;
+
+    border: none;
+
+    transition: var(--transitionSpeed);
+
+}
+
+input,
+select {
+
+    outline: none;
+
+    border: 1px solid var(--borderColor);
+
+}
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+ul {
+
+    list-style: none;
+
+}
+
+.dashboardContainer {
+
+    display: flex;
+
+    min-height: 100vh;
+
+    background: var(--backgroundColor);
+
+}
+.sidebar {
+
+    width: 280px;
+
+    background: linear-gradient(
+        180deg,
+        #312e81,
+        #4338ca,
+        #4f46e5
+    );
+
+    color: white;
+
+    padding: 30px 20px;
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    bottom: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+}
+
+.logoSection {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 16px;
+
+    margin-bottom: 45px;
+
+}
+
+.logoIcon {
+
+    width: 65px;
+
+    height: 65px;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    background: rgba(255,255,255,.18);
+
+    font-size: 28px;
+
+}
+
+.logoText h1 {
+
+    font-size: 28px;
+
+    letter-spacing: 1px;
+
+}
+
+.logoText p {
+
+    margin-top: 4px;
+
+    font-size: 13px;
+
+    opacity: .8;
+
+}
+
+.sidebarNavigation {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 14px;
+
+}
+
+.navigationButton {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 14px;
+
+    background: transparent;
+
+    color: white;
+
+    border-radius: 14px;
+
+    padding: 15px 18px;
+
+    font-size: 15px;
+
+}
+
+.navigationButton:hover {
+
+    background: rgba(255,255,255,.12);
+
+}
+
+.activeNavigation {
+
+    background: rgba(255,255,255,.18);
+
+}
+
+.navigationButton i {
+
+    width: 24px;
+
+    text-align: center;
+
+}
+.mainContent {
+
+    flex: 1;
+
+    margin-left: 280px;
+
+    padding: 35px;
+
+}
+
+.dashboardHeader {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 30px;
+
+}
+
+.dashboardHeader h2 {
+
+    font-size: 32px;
+
+    color: var(--headingColor);
+
+    margin-bottom: 8px;
+
+}
+
+.dashboardHeader p {
+
+    color: var(--textColor);
+
+    font-size: 15px;
+
+}
+
+.headerButtons {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+}
+
+.headerButtons button {
+
+    width: 52px;
+
+    height: 52px;
+
+    border-radius: 50%;
+
+    background: var(--cardColor);
+
+    box-shadow: var(--shadowSmall);
+
+    font-size: 18px;
+
+    color: var(--primaryColor);
+
+}
+
+.headerButtons button:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadowLarge);
+
+}
+
+.warningBanner {
+
+    display: none;
+
+    align-items: center;
+
+    gap: 15px;
+
+    background: linear-gradient(90deg,#ef4444,#dc2626);
+
+    color: white;
+
+    padding: 18px 22px;
+
+    border-radius: var(--borderRadius);
+
+    margin-bottom: 25px;
+
+    box-shadow: var(--shadowSmall);
+
+}
+
+.warningBanner i {
+
+    font-size: 24px;
+
+}
+
+.summaryCards {
+
+    display: grid;
+
+    grid-template-columns: repeat(4,1fr);
+
+    gap: 22px;
+
+    margin-bottom: 35px;
+
+}
+
+.summaryCard {
+
+    background: var(--cardColor);
+
+    border-radius: var(--borderRadius);
+
+    padding: 24px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    box-shadow: var(--shadowSmall);
+
+    transition: var(--transitionSpeed);
+
+}
+
+.summaryCard:hover {
+
+    transform: translateY(-8px);
+
+    box-shadow: var(--shadowLarge);
+
+}
+
+.summaryIcon {
+
+    width: 68px;
+
+    height: 68px;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 28px;
+
+    color: white;
+
+}
+
+.salaryColor {
+
+    background: linear-gradient(135deg,#4f46e5,#6366f1);
+
+}
+
+.expenseColor {
+
+    background: linear-gradient(135deg,#ef4444,#f87171);
+
+}
+
+.balanceColor {
+
+    background: linear-gradient(135deg,#10b981,#34d399);
+
+}
+
+.transactionColor {
+
+    background: linear-gradient(135deg,#f59e0b,#fbbf24);
+
+}
+
+.summaryContent {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+.summaryContent p {
+
+    color: var(--textColor);
+
+    font-size: 14px;
+
+}
+
+.summaryContent h3 {
+
+    font-size: 28px;
+
+    color: var(--headingColor);
+
+    font-weight: 700;
+
+}
+.dashboardGrid {
+
+    display: grid;
+
+    grid-template-columns: 2fr 1fr;
+
+    gap: 25px;
+
+}
+
+.leftPanel,
+.rightPanel {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 25px;
+
+}
+
+.dashboardCard {
+
+    background: var(--cardColor);
+
+    border-radius: var(--borderRadius);
+
+    padding: 25px;
+
+    box-shadow: var(--shadowSmall);
+
+    transition: var(--transitionSpeed);
+
+}
+
+.dashboardCard:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: var(--shadowLarge);
+
+}
+
+.cardHeader {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 24px;
+
+}
+
+.cardHeader h3 {
+
+    font-size: 22px;
+
+    color: var(--headingColor);
+
+}
+
+.cardHeader i {
+
+    color: var(--primaryColor);
+
+    font-size: 22px;
+
+}
+
+.inputGroup {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-bottom: 18px;
+
+}
+
+.inputGroup label {
+
+    font-weight: 500;
+
+    color: var(--headingColor);
+
+}
+
+.inputGroup input,
+.inputGroup select {
+
+    padding: 14px 16px;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+
+    transition: var(--transitionSpeed);
+
+    background: #fafafa;
+
+}
+
+.inputGroup input:focus,
+.inputGroup select:focus {
+
+    border-color: var(--primaryColor);
+
+    box-shadow: 0 0 0 4px rgba(79,70,229,.15);
+
+}
+
+.primaryButton {
+
+    width: 100%;
+
+    padding: 15px;
+
+    border-radius: 12px;
+
+    background: linear-gradient(135deg,#4f46e5,#6366f1);
+
+    color: white;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+}
+
+.primaryButton:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadowLarge);
+
+}
+
+.validationMessage {
+
+    margin-top: 15px;
+
+    color: var(--dangerColor);
+
+    font-size: 14px;
+
+    min-height: 18px;
+
+}
+.expenseList {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+
+    max-height: 500px;
+
+    overflow-y: auto;
+
+    padding-right: 8px;
+
+}
+
+.expenseItem {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    padding: 18px;
+
+    border: 1px solid var(--borderColor);
+
+    border-radius: 14px;
+
+    background: #fafafa;
+
+    transition: var(--transitionSpeed);
+
+}
+
+.expenseItem:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow: var(--shadowSmall);
+
+    border-color: var(--primaryColor);
+
+}
+
+.expenseDetails {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 6px;
+
+}
+
+.expenseName {
+
+    font-size: 17px;
+
+    font-weight: 600;
+
+    color: var(--headingColor);
+
+}
+
+.expenseDate {
+
+    font-size: 13px;
+
+    color: var(--textColor);
+
+}
+
+.expenseAmount {
+
+    font-size: 18px;
+
+    font-weight: 700;
+
+    color: var(--dangerColor);
+
+}
+
+.expenseActions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+.deleteExpenseButton {
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 12px;
+
+    background: rgba(239,68,68,.1);
+
+    color: var(--dangerColor);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 17px;
+
+}
+
+.deleteExpenseButton:hover {
+
+    background: var(--dangerColor);
+
+    color: white;
+
+}
+.chartContainer {
+
+    width: 100%;
+
+    height: 340px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+}
+
+.analyticsGrid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2,1fr);
+
+    gap: 18px;
+
+}
+
+.analyticsCard {
+
+    background: linear-gradient(
+        135deg,
+        #eef2ff,
+        #ffffff
+    );
+
+    border-radius: 14px;
+
+    padding: 20px;
+
+    border: 1px solid var(--borderColor);
+
+    transition: var(--transitionSpeed);
+
+}
+
+.analyticsCard:hover {
+
+    transform: translateY(-4px);
+
+    box-shadow: var(--shadowSmall);
+
+}
+
+.analyticsCard h4 {
+
+    color: var(--textColor);
+
+    font-size: 14px;
+
+    margin-bottom: 12px;
+
+}
+
+.analyticsCard span {
+
+    font-size: 24px;
+
+    font-weight: 700;
+
+    color: var(--primaryColor);
+
+}
+
+.serviceGrid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2,1fr);
+
+    gap: 18px;
+
+}
+
+.serviceCard {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 14px;
+
+    padding: 28px 18px;
+
+    border-radius: 16px;
+
+    background: linear-gradient(
+        135deg,
+        #f8faff,
+        #eef2ff
+    );
+
+    border: 1px solid var(--borderColor);
+
+    color: var(--headingColor);
+
+    transition: var(--transitionSpeed);
+
+}
+
+.serviceCard:hover {
+
+    transform: translateY(-6px);
+
+    box-shadow: var(--shadowLarge);
+
+    border-color: var(--primaryColor);
+
+}
+
+.serviceCard i {
+
+    font-size: 28px;
+
+    color: var(--primaryColor);
+
+}
+
+.serviceCard span {
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    text-align: center;
+
+}
+.modalContainer {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(15,23,42,.55);
+
+    display: none;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 20px;
+
+    z-index: 1000;
+
+    backdrop-filter: blur(8px);
+
+}
+
+.modalCard {
+
+    width: 100%;
+
+    max-width: 520px;
+
+    background: var(--cardColor);
+
+    border-radius: 22px;
+
+    padding: 28px;
+
+    box-shadow: var(--shadowLarge);
+
+    animation: modalAnimation .35s ease;
+
+}
+
+.modalHeader {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 25px;
+
+}
+
+.modalHeader h2 {
+
+    font-size: 24px;
+
+    color: var(--headingColor);
+
+}
+
+.modalHeader button {
+
+    width: 42px;
+
+    height: 42px;
+
+    border-radius: 12px;
+
+    background: #eef2ff;
+
+    color: var(--primaryColor);
+
+    font-size: 18px;
+
+}
+
+.modalHeader button:hover {
+
+    background: var(--primaryColor);
+
+    color: white;
+
+}
+
+.modalBody {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 20px;
+
+}
+
+.currencySelection {
+
+    display: grid;
+
+    grid-template-columns: 1fr auto 1fr;
+
+    gap: 16px;
+
+    align-items: end;
+
+}
+
+.swapButton {
+
+    width: 48px;
+
+    height: 48px;
+
+    border-radius: 50%;
+
+    background: var(--primaryColor);
+
+    color: white;
+
+    font-size: 16px;
+
+}
+
+.swapButton:hover {
+
+    transform: rotate(180deg);
+
+}
+
+.conversionResult {
+
+    margin-top: 10px;
+
+    padding: 20px;
+
+    border-radius: 16px;
+
+    background: #eef2ff;
+
+    text-align: center;
+
+}
+
+.conversionResult h3 {
+
+    margin-bottom: 12px;
+
+    color: var(--headingColor);
+
+}
+
+#convertedAmountDisplay {
+
+    font-size: 34px;
+
+    font-weight: 700;
+
+    color: var(--successColor);
+
+}
+
+#exchangeRateDisplay {
+
+    display: block;
+
+    margin-top: 10px;
+
+    color: var(--textColor);
+
+}
+.confirmationCard {
+
+    width: 100%;
+
+    max-width: 430px;
+
+    background: var(--cardColor);
+
+    border-radius: 22px;
+
+    padding: 35px;
+
+    text-align: center;
+
+    animation: modalAnimation .35s ease;
+
+}
+
+.confirmationIcon {
+
+    width: 85px;
+
+    height: 85px;
+
+    border-radius: 50%;
+
+    background: rgba(239,68,68,.12);
+
+    color: var(--dangerColor);
+
+    margin: 0 auto 25px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 34px;
+
+}
+
+.confirmationCard h2 {
+
+    margin-bottom: 14px;
+
+}
+
+.confirmationCard p {
+
+    color: var(--textColor);
+
+    margin-bottom: 28px;
+
+}
+
+.confirmationButtons {
+
+    display: flex;
+
+    gap: 15px;
+
+}
+
+.secondaryButton,
+.dangerButton {
+
+    flex: 1;
+
+    padding: 14px;
+
+    border-radius: 12px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+}
+
+.secondaryButton {
+
+    background: #eef2ff;
+
+    color: var(--primaryColor);
+
+}
+
+.secondaryButton:hover {
+
+    background: #dbe4ff;
+
+}
+
+.dangerButton {
+
+    background: var(--dangerColor);
+
+    color: white;
+
+}
+
+.dangerButton:hover {
+
+    transform: translateY(-2px);
+
+}
+.loadingScreen {
+
+    position: fixed;
+
+    inset: 0;
+
+    background: rgba(248,250,252,.96);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    z-index: 2000;
+
+    transition: .4s ease;
+
+}
+
+.loadingCard {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 20px;
+
+    background: white;
+
+    padding: 45px;
+
+    border-radius: 22px;
+
+    box-shadow: var(--shadowLarge);
+
+}
+
+.loadingCard h2 {
+
+    font-size: 30px;
+
+    color: var(--primaryColor);
+
+}
+
+.loadingCard p {
+
+    color: var(--textColor);
+
+}
+
+.loadingSpinner {
+
+    width: 70px;
+
+    height: 70px;
+
+    border-radius: 50%;
+
+    border: 7px solid #dbe4ff;
+
+    border-top: 7px solid var(--primaryColor);
+
+    animation: spinLoader .9s linear infinite;
+
+}
+
+.notificationContainer {
+
+    position: fixed;
+
+    top: 25px;
+
+    right: 25px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 15px;
+
+    z-index: 3000;
+
+}
+
+.notification {
+
+    min-width: 320px;
+
+    background: white;
+
+    padding: 18px 22px;
+
+    border-radius: 16px;
+
+    box-shadow: var(--shadowLarge);
+
+    border-left: 6px solid var(--successColor);
+
+    animation: notificationAnimation .35s ease;
+
+}
+
+.notification.error {
+
+    border-left-color: var(--dangerColor);
+
+}
+
+.notification.warning {
+
+    border-left-color: var(--warningColor);
+
+}
+
+.notification h4 {
+
+    margin-bottom: 5px;
+
+    font-size: 16px;
+
+}
+
+.notification p {
+
+    color: var(--textColor);
+
+    font-size: 14px;
+
+}
+.scrollTopButton {
+
+    position: fixed;
+
+    right: 30px;
+
+    bottom: 30px;
+
+    width: 58px;
+
+    height: 58px;
+
+    border-radius: 50%;
+
+    background: var(--primaryColor);
+
+    color: white;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 22px;
+
+    box-shadow: var(--shadowLarge);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition: var(--transitionSpeed);
+
+}
+
+.scrollTopButton.show {
+
+    opacity: 1;
+
+    visibility: visible;
+
+}
+
+.scrollTopButton:hover {
+
+    transform: translateY(-6px);
+
+}
+
+.dashboardFooter {
+
+    margin-top: 40px;
+
+    padding: 28px;
+
+    border-radius: var(--borderRadius);
+
+    background: white;
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    box-shadow: var(--shadowSmall);
+
+}
+
+.footerLogo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    font-size: 22px;
+
+    font-weight: 700;
+
+    color: var(--primaryColor);
+
+}
+
+.footerContent p {
+
+    margin-top: 8px;
+
+    color: var(--textColor);
+
+}
+
+.footerLinks {
+
+    display: flex;
+
+    gap: 12px;
+
+}
+
+.footerButton {
+
+    background: #eef2ff;
+
+    color: var(--primaryColor);
+
+    padding: 12px 18px;
+
+    border-radius: 10px;
+
+    font-weight: 500;
+
+}
+
+.footerButton:hover {
+
+    background: var(--primaryColor);
+
+    color: white;
+
+}
+.hidden {
+
+    display: none !important;
+
+}
+
+.showFlex {
+
+    display: flex !important;
+
+}
+
+.showBlock {
+
+    display: block !important;
+
+}
+
+.disabledButton {
+
+    opacity: .6;
+
+    pointer-events: none;
+
+}
+
+.successText {
+
+    color: var(--successColor);
+
+}
+
+.dangerText {
+
+    color: var(--dangerColor);
+
+}
+
+.warningText {
+
+    color: var(--warningColor);
+
+}
+
+.textCenter {
+
+    text-align: center;
+
+}
+
+.marginTop20 {
+
+    margin-top: 20px;
+
+}
+
+.fullWidth {
+
+    width: 100%;
+
+}
+
+.expenseList::-webkit-scrollbar {
+
+    width: 8px;
+
+}
+
+.expenseList::-webkit-scrollbar-track {
+
+    background: #eef2ff;
+
+    border-radius: 20px;
+
+}
+
+.expenseList::-webkit-scrollbar-thumb {
+
+    background: var(--primaryColor);
+
+    border-radius: 20px;
+
+}
+
+.expenseList::-webkit-scrollbar-thumb:hover {
+
+    background: var(--secondaryColor);
+
+}
+
+body::-webkit-scrollbar {
+
+    width: 10px;
+
+}
+
+body::-webkit-scrollbar-thumb {
+
+    background: var(--primaryColor);
+
+    border-radius: 20px;
+
+}
+
+body::-webkit-scrollbar-track {
+
+    background: #edf2f7;
+
+}
+.darkMode {
+
+    --backgroundColor: #0f172a;
+    --cardColor: #1e293b;
+    --headingColor: #f8fafc;
+    --textColor: #cbd5e1;
+    --borderColor: #334155;
+
+}
+
+.darkMode .dashboardCard,
+.darkMode .dashboardFooter,
+.darkMode .loadingCard,
+.darkMode .modalCard,
+.darkMode .confirmationCard {
+
+    background: #1e293b;
+
+}
+
+.darkMode .analyticsCard {
+
+    background: #273449;
+
+}
+
+.darkMode .expenseItem {
+
+    background: #273449;
+
+}
+
+.darkMode .serviceCard {
+
+    background: #273449;
+
+}
+
+.darkMode input,
+.darkMode select {
+
+    background: #334155;
+
+    color: white;
+
+}
+
+.darkMode .footerButton {
+
+    background: #334155;
+
+}
+
+.darkMode .footerButton:hover {
+
+    background: var(--primaryColor);
+
+}
+
+.darkMode .modalHeader button {
+
+    background: #334155;
+
+    color: white;
+
+}
+
+.darkMode .conversionResult {
+
+    background: #334155;
+
+}
+
+.darkMode .secondaryButton {
+
+    background: #334155;
+
+    color: white;
+
+}
+@keyframes spinLoader {
+
+    from {
+
+        transform: rotate(0deg);
+
+    }
+
+    to {
+
+        transform: rotate(360deg);
+
+    }
+
+}
+
+@keyframes modalAnimation {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(30px) scale(.95);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0) scale(1);
+
+    }
+
+}
+
+@keyframes notificationAnimation {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateX(120px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateX(0);
+
+    }
+
+}
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        opacity: 1;
+
+    }
+
+}
+
+@keyframes slideUp {
+
+    from {
+
+        transform: translateY(20px);
+
+        opacity: 0;
+
+    }
+
+    to {
+
+        transform: translateY(0);
+
+        opacity: 1;
+
+    }
+
+}
+.summaryCard,
+.dashboardCard,
+.analyticsCard,
+.serviceCard,
+.expenseItem {
+
+    animation: slideUp .4s ease;
+
+}
+
+.modalContainer.showFlex {
+
+    animation: fadeIn .3s ease;
+
+}
+
+.primaryButton:active,
+.secondaryButton:active,
+.dangerButton:active,
+.serviceCard:active {
+
+    transform: scale(.97);
+
+}
+
+input::placeholder {
+
+    color: #9ca3af;
+
+}
+
+input:disabled {
+
+    opacity: .7;
+
+    cursor: not-allowed;
+
+}
+
+button:focus,
+input:focus,
+select:focus {
+
+    outline: none;
+
+}
+
+canvas {
+
+    max-width: 100%;
+
+}
+
+img {
+
+    max-width: 100%;
+
+    display: block;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+.dashboardCard,
+.summaryCard,
+.analyticsCard,
+.serviceCard,
+.expenseItem,
+.modalCard,
+.confirmationCard,
+.loadingCard {
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background .3s ease,
+        color .3s ease;
+
+}
+
+.navigationButton,
+.footerButton,
+.primaryButton,
+.secondaryButton,
+.dangerButton,
+.deleteExpenseButton,
+.scrollTopButton {
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
+
+}
+
+.loadingScreen.hidden {
+
+    display: none;
+
+}
+
+.modalContainer.showFlex {
+
+    display: flex;
+
+}
+
+.warningBanner.showFlex {
+
+    display: flex;
+
+}
+
+.notification {
+
+    overflow: hidden;
+
+}
+
+.notification h4,
+.notification p {
+
+    word-break: break-word;
+
+}

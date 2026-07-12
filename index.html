@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CASHFLOW | Personal Finance Dashboard</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+</head>
+
+<body>
+
+    <div class="dashboardContainer">
+
+        <aside class="sidebar">
+
+            <div class="logoSection">
+
+                <div class="logoIcon">
+
+                    <i class="fa-solid fa-wallet"></i>
+
+                </div>
+
+                <div class="logoText">
+
+                    <h1>CASHFLOW</h1>
+
+                    <p>Track Smarter. Spend Better.</p>
+
+                </div>
+
+            </div>
+
+            <nav class="sidebarNavigation">
+
+                <button class="navigationButton activeNavigation">
+
+                    <i class="fa-solid fa-house"></i>
+
+                    <span>Dashboard</span>
+
+                </button>
+
+                <button class="navigationButton">
+
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+
+                    <span>Transactions</span>
+
+                </button>
+
+                <button class="navigationButton">
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <span>Analytics</span>
+
+                </button>
+
+                <button class="navigationButton">
+
+                    <i class="fa-solid fa-layer-group"></i>
+
+                    <span>Services</span>
+
+                </button>
+
+                <button class="navigationButton">
+
+                    <i class="fa-solid fa-gear"></i>
+
+                    <span>Settings</span>
+
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <main class="mainContent">
+
+            <header class="dashboardHeader">
+
+                <div>
+
+                    <h2>
+
+                        Welcome Back 👋
+
+                    </h2>
+
+                    <p>
+
+                        Manage your income and expenses with ease.
+
+                    </p>
+
+                </div>
+
+                <div class="headerButtons">
+
+                    <button id="darkModeButton">
+
+                        <i class="fa-solid fa-moon"></i>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+            <section id="lowBalanceWarning" class="warningBanner">
+
+                <i class="fa-solid fa-triangle-exclamation"></i>
+
+                <span>
+
+                    Remaining balance is below 10% of your salary.
+
+                </span>
+
+            </section>
+
+            <section class="summaryCards">
+
+                <div class="summaryCard">
+
+                    <div class="summaryIcon salaryColor">
+
+                        <i class="fa-solid fa-wallet"></i>
+
+                    </div>
+
+                    <div class="summaryContent">
+
+                        <p>Total Salary</p>
+
+                        <h3 id="salaryDisplay">
+
+                            ₹0
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="summaryCard">
+
+                    <div class="summaryIcon expenseColor">
+
+                        <i class="fa-solid fa-receipt"></i>
+
+                    </div>
+
+                    <div class="summaryContent">
+
+                        <p>Total Expenses</p>
+
+                        <h3 id="expenseDisplay">
+
+                            ₹0
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="summaryCard">
+
+                    <div class="summaryIcon balanceColor">
+
+                        <i class="fa-solid fa-piggy-bank"></i>
+
+                    </div>
+
+                    <div class="summaryContent">
+
+                        <p>Remaining Balance</p>
+
+                        <h3 id="remainingBalanceDisplay">
+
+                            ₹0
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+                <div class="summaryCard">
+
+                    <div class="summaryIcon transactionColor">
+
+                        <i class="fa-solid fa-list-check"></i>
+
+                    </div>
+
+                    <div class="summaryContent">
+
+                        <p>Total Transactions</p>
+
+                        <h3 id="transactionCountDisplay">
+
+                            0
+
+                        </h3>
+
+                    </div>
+
+                </div>
+
+            </section>
+            <section class="dashboardGrid">
+
+                <div class="leftPanel">
+
+                    <div class="dashboardCard">
+
+                        <div class="cardHeader">
+
+                            <h3>
+
+                                Salary Details
+
+                            </h3>
+
+                            <i class="fa-solid fa-wallet"></i>
+
+                        </div>
+
+                        <form id="salaryForm">
+
+                            <div class="inputGroup">
+
+                                <label for="salaryInput">
+
+                                    Total Salary
+
+                                </label>
+
+                                <input type="number" id="salaryInput" placeholder="Enter your salary" min="0">
+
+                            </div>
+
+                            <button type="submit" class="primaryButton">
+
+                                Save Salary
+
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <div class="dashboardCard">
+
+                        <div class="cardHeader">
+
+                            <h3>
+
+                                Add Expense
+
+                            </h3>
+
+                            <i class="fa-solid fa-money-bill-wave"></i>
+
+                        </div>
+
+                        <form id="expenseForm">
+
+                            <div class="inputGroup">
+
+                                <label for="expenseNameInput">
+
+                                    Expense Name
+
+                                </label>
+
+                                <input type="text" id="expenseNameInput" placeholder="Food, Fuel, Rent...">
+
+                            </div>
+
+                            <div class="inputGroup">
+
+                                <label for="expenseAmountInput">
+
+                                    Expense Amount
+
+                                </label>
+
+                                <input type="number" id="expenseAmountInput" placeholder="Enter amount" min="0">
+
+                            </div>
+
+                            <button type="submit" class="primaryButton">
+
+                                Add Expense
+
+                            </button>
+
+                        </form>
+
+                        <div id="validationMessage" class="validationMessage">
+
+                        </div>
+
+                    </div>
+
+                    <div class="dashboardCard">
+
+                        <div class="cardHeader">
+
+                            <h3>
+
+                                Expense History
+
+                            </h3>
+
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+
+                        </div>
+
+                        <div id="expenseList" class="expenseList">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="rightPanel">
+
+                    <div class="dashboardCard">
+
+                        <div class="cardHeader">
+
+                            <h3>
+
+                                Expense Overview
+
+                            </h3>
+
+                            <i class="fa-solid fa-chart-pie"></i>
+
+                        </div>
+
+                        <div class="chartContainer">
+
+                            <canvas id="expenseChart">
+
+                            </canvas>
+
+                        </div>
+
+                    </div>
+                    <div class="dashboardCard">
+
+                        <div class="cardHeader">
+
+                            <h3>
+
+                                Analytics
+
+                            </h3>
+
+                            <i class="fa-solid fa-chart-line"></i>
+
+                        </div>
+
+                        <div class="analyticsGrid">
+
+                            <div class="analyticsCard">
+
+                                <h4>
+
+                                    Highest Expense
+
+                                </h4>
+
+                                <span id="highestExpenseDisplay">
+
+                                    ₹0
+
+                                </span>
+
+                            </div>
+
+                            <div class="analyticsCard">
+
+                                <h4>
+
+                                    Average Expense
+
+                                </h4>
+
+                                <span id="averageExpenseDisplay">
+
+                                    ₹0
+
+                                </span>
+
+                            </div>
+
+                            <div class="analyticsCard">
+
+                                <h4>
+
+                                    Expense Count
+
+                                </h4>
+
+                                <span id="expenseCountDisplay">
+
+                                    0
+
+                                </span>
+
+                            </div>
+
+                            <div class="analyticsCard">
+
+                                <h4>
+
+                                    Savings Rate
+
+                                </h4>
+
+                                <span id="savingRateDisplay">
+
+                                    0%
+
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="dashboardCard">
+
+                        <div class="cardHeader">
+
+                            <h3>
+
+                                Services
+
+                            </h3>
+
+                            <i class="fa-solid fa-layer-group"></i>
+
+                        </div>
+
+                        <div class="serviceGrid">
+
+                            <button id="currencyConverterButton" class="serviceCard">
+
+                                <i class="fa-solid fa-globe"></i>
+
+                                <span>
+
+                                    Currency Converter
+
+                                </span>
+
+                            </button>
+
+                            <button id="downloadReportButton" class="serviceCard">
+
+                                <i class="fa-solid fa-file-pdf"></i>
+
+                                <span>
+
+                                    Download Report
+
+                                </span>
+
+                            </button>
+
+                            <button id="darkModeButton" class="serviceCard">
+
+                                <i class="fa-solid fa-moon"></i>
+
+                                <span>
+
+                                    Dark Mode
+
+                                </span>
+
+                            </button>
+
+                            <button id="clearDataButton" class="serviceCard">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                                <span>
+
+                                    Reset Data
+
+                                </span>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+            <div id="currencyModal" class="modalContainer">
+
+                <div class="modalCard">
+
+                    <div class="modalHeader">
+
+                        <h2>
+
+                            Currency Converter
+
+                        </h2>
+
+                        <button id="closeCurrencyModal">
+
+                            <i class="fa-solid fa-xmark"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div class="modalBody">
+
+                        <div class="inputGroup">
+
+                            <label for="currencyAmountInput">
+
+                                Amount
+
+                            </label>
+
+                            <input type="number" id="currencyAmountInput" value="1" min="1">
+
+                        </div>
+
+                        <div class="currencySelection">
+
+                            <div class="inputGroup">
+
+                                <label for="fromCurrency">
+
+                                    From
+
+                                </label>
+
+                                <select id="fromCurrency">
+
+                                    <option value="INR">INR</option>
+                                    <option value="USD">USD</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="GBP">GBP</option>
+                                    <option value="JPY">JPY</option>
+
+                                </select>
+
+                            </div>
+
+                            <button id="swapCurrencyButton" class="swapButton">
+
+                                <i class="fa-solid fa-right-left"></i>
+
+                            </button>
+
+                            <div class="inputGroup">
+
+                                <label for="toCurrency">
+
+                                    To
+
+                                </label>
+
+                                <select id="toCurrency">
+
+                                    <option value="USD">USD</option>
+                                    <option value="INR">INR</option>
+                                    <option value="EUR">EUR</option>
+                                    <option value="GBP">GBP</option>
+                                    <option value="JPY">JPY</option>
+
+                                </select>
+
+                            </div>
+
+                        </div>
+
+                        <button id="convertCurrencyButton" class="primaryButton">
+
+                            Convert Currency
+
+                        </button>
+
+                        <div class="conversionResult">
+
+                            <h3>
+
+                                Converted Amount
+
+                            </h3>
+
+                            <p id="convertedAmountDisplay">
+
+                                --
+
+                            </p>
+
+                            <small id="exchangeRateDisplay">
+
+                                Exchange Rate
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+            <div id="deleteConfirmationModal" class="modalContainer">
+
+                <div class="confirmationCard">
+
+                    <div class="confirmationIcon">
+
+                        <i class="fa-solid fa-trash-can"></i>
+
+                    </div>
+
+                    <h2>
+
+                        Delete Expense
+
+                    </h2>
+
+                    <p>
+
+                        Are you sure you want to delete this expense?
+
+                    </p>
+
+                    <div class="confirmationButtons">
+
+                        <button id="cancelDeleteButton" class="secondaryButton">
+
+                            Cancel
+
+                        </button>
+
+                        <button id="confirmDeleteButton" class="dangerButton">
+
+                            Delete
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div id="loadingScreen" class="loadingScreen">
+
+                <div class="loadingCard">
+
+                    <div class="loadingSpinner"></div>
+
+                    <h2>
+
+                        CASHFLOW
+
+                    </h2>
+
+                    <p>
+
+                        Loading your dashboard...
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div id="notificationContainer" class="notificationContainer">
+
+            </div>
+
+            <button id="scrollTopButton" class="scrollTopButton">
+
+                <i class="fa-solid fa-arrow-up"></i>
+
+            </button>
+            <footer class="dashboardFooter">
+
+                <div class="footerContent">
+
+                    <div class="footerLogo">
+
+                        <i class="fa-solid fa-wallet"></i>
+
+                        <span>
+
+                            CASHFLOW
+
+                        </span>
+
+                    </div>
+
+                    <p>
+
+                        Smart Personal Finance Dashboard built using HTML, CSS and Vanilla JavaScript.
+
+                    </p>
+
+                </div>
+
+                <div class="footerLinks">
+
+                    <button class="footerButton">
+
+                        Dashboard
+
+                    </button>
+
+                    <button class="footerButton">
+
+                        Analytics
+
+                    </button>
+
+                    <button class="footerButton">
+
+                        Services
+
+                    </button>
+
+                </div>
+
+            </footer>
+
+    </div>
+
+<script src="js/state.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/transactions.js"></script>
+<script src="js/currency.js"></script>
+<script src="js/report.js"></script>
+<script src="js/app.js"></script>
+</body>
+
+</html>
